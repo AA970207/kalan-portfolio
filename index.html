@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efeee9">
+<title>方俊昱 KALAN — 游戏广告创意总监</title>
+<meta name="description" content="方俊昱 Kalan 的游戏广告作品集。44 部游戏广告与网服作品，创意手册、AI 剪辑流程与仿真人物库。">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+<link rel="preload" href="media/hero34.webp" as="image">
+<script defer src="gsap.min.js"></script><script defer src="icons.js"></script><script defer src="works.js"></script><script defer src="site.js"></script>
+</head>
+<body data-room="home">
+<header>
+ <a class="logo" href="#home" aria-label="方俊昱，返回首页"><i></i><span>方俊昱</span></a>
+ <nav id="nav"><a href="#home">放映厅</a><a href="#films">作品库</a><a href="#book">创意手册</a><a href="#lab">AI 剪辑台</a><a href="#about">关于我</a></nav>
+ <div class="tools"><button id="sound" aria-label="背景音乐" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><button id="contact">联系我 <i data-i="arrow-up-right"></i></button><button id="menu" aria-label="导航菜单" aria-expanded="false"><i data-i="menu"></i></button></div>
+</header>
+<main>
+<section id="home" class="scene" aria-label="放映厅">
+ <div class="field"></div>
+ <div class="mast">
+  <div class="role"><i class="cross"></i><b>创意总监</b><small>CREATIVE<br>DIRECTOR</small></div>
+  <h1 aria-label="Kalan"><span>K</span><span>A</span><span>L</span><span>A</span><span>N</span></h1>
+  <div class="edition"><div class="sun"></div><small>GAME ADS<br>PORTFOLIO</small></div>
+ </div>
+ <div id="ribbon"><canvas id="filmstrip" aria-hidden="true"></canvas><button id="focusFilm" aria-label="播放当前作品"></button><span id="dragCue">DRAG</span></div>
+ <div class="homebottom">
+  <button class="reel" data-play="reel"><i data-i="player-play-filled"></i><span>播放混剪<small>SHOWREEL　00:32</small></span></button>
+  <div class="dial"><div><button data-swap="-1" aria-label="上一张"><i data-i="arrow-left"></i></button><button id="caption"></button><button data-swap="1" aria-label="下一张"><i data-i="arrow-right"></i></button></div><div class="ticks"></div><small>左右拖动选片</small></div>
+  <a class="archive" href="#films"><span>全部作品 <sup>44</sup><small>EXPLORE WORKS</small></span><i data-i="arrow-down-right"></i></a>
+ </div>
+</section>
+<section class="scene dark" id="films" hidden aria-label="作品库">
+ <div class="wallHead"><h2>INDEX<span id="wallCount">44</span></h2><div id="cats"></div>
+ <div class="modes"><button data-mode="pan" aria-label="拖拽浏览"><i data-i="arrows-move"></i></button><button data-mode="grid" aria-label="网格浏览"><i data-i="layout-grid"></i></button><button data-mode="list" aria-label="目录浏览"><i data-i="list"></i></button></div></div>
+ <div id="wall" tabindex="0" aria-label="作品，拖动浏览或用方向键移动"></div>
+ <div class="wallFoot"><span id="hintPan"></span><a href="#book">打开创意手册 <i data-i="arrow-right"></i></a></div>
+</section>
+<section class="scene" id="book" hidden aria-label="创意手册">
+ <div class="bookStage">
+  <div class="binding"><div id="bookTabs"></div>
+  <div class="spread"><article id="left"></article><article id="right"></article><div class="crease"></div><div id="leaf"></div></div>
+  <div class="bookFoot"><button id="prevPage"><i data-i="arrow-left"></i> 上一页</button><span id="folio"></span><button id="nextPage">下一页 <i data-i="arrow-right"></i></button></div></div>
+ </div>
+</section>
+<section class="scene dark" id="lab" hidden aria-label="AI 剪辑台">
+ <div class="labtitle"><h2>AI<span> / </span>STUDIO</h2><div><button data-lab="0">批量剪辑</button><button data-lab="1">仿真人物库</button></div></div>
+ <div class="labScroll">
+ <div id="editView">
+  <div class="workbench">
+   <div class="monitor">
+    <div class="glass"><video id="monitor" muted playsinline poster="media/k45-0.webp" src="media/45.mp4" preload="none"></video><div>冰火防线<br><small>9:16　/　排名口播</small></div><button data-play="45" aria-label="播放有声完整版"><i data-i="maximize"></i></button></div>
+    <div class="transport"><button id="run" aria-label="播放暂停"></button><time id="tc">00:00</time><input id="scrub" aria-label="拖动播放位置" type="range" step=".01" min="0" max="30" value="0"><time>00:30</time></div>
+   </div>
+   <div class="process"><div id="toolTabs"></div><div id="toolCopy"></div></div>
+  </div>
+  <div class="timeline"><div class="trackHead"><b>分镜时间线</b><small>点击画面检查样片　 /　 静音预览</small></div><div id="clips"></div><div class="wave"></div></div>
+  <div class="output"><strong>制作提效 <b>+80%</b></strong><p>游戏广告视觉效果制作速度已提升 80%。14 个工具接入创意拆解、脚本、镜头检索、审核与复盘，4 名编导用 AI 初审，每日再复核 2 至 3 条重点脚本的成片。</p><div><strong>专项验收目标</strong><p>人均日产 8 → 100 条，初审后可投放率 80%，跨项目迁移工时降幅超过 50%。这三项仍待验证。</p></div></div>
+ </div>
+ <div id="castView" hidden>
+ <div class="castTop"><div><h3>同一张脸，<br>换一个镜头。</h3><p>先固定发型、五官与服装，再让人物动起来。观察手势遮挡和表情变化后，人物是否仍然容易辨认。</p></div><button data-selfie><img src="media/selfie.webp" alt="肖像参考" loading="lazy"><span>01 / 形象参考</span></button><button data-play="44"><video id="gesture" muted playsinline loop preload="none" src="media/44.mp4" poster="media/44.webp"></video><span>02 / 动态测试 <i data-i="player-play-filled"></i></span></button><button id="castLarge" data-image="23"></button></div>
+ <div class="trackHead"><b>角色三视图　/　82</b><small>选择角色查看完整设定</small></div>
+ <div id="portraits"></div></div>
+ </div>
+</section>
+<section class="scene" id="about" hidden aria-label="关于我">
+ <div class="bio"><button class="polaroid" id="flip" aria-label="翻转照片查看代表项目表现" aria-pressed="false"><span class="photo">
+ <span class="portrait"><img loading="lazy" src="media/profile.webp" alt="方俊昱"><span>KALAN FANG</span><i>翻看项目表现　↗</i></span>
+ <span class="flipBack"><span class="spreadHead">SELECTED IMPACT <span>项目表现　↩</span></span>
+ <span><b>和平精英</b>把“公主请上车”改成“公主请上马”，让流行语直接接到骑乘玩法。<small>团队单年消耗 3,720 万元，占项目总消耗 69.4%。</small></span>
+ <span><b>无尽冬日</b>广州测试生存与建造，珠海持续打磨剧情片头和攻略口播。<small>单年自制素材消耗超 1,280 万元，占比 56%。</small></span>
+ <span><b>王者荣耀</b>先让情侣互相提问，再把幽默对白剪进操作演示。<small>单年交付 142 套，消耗 820 万元。</small></span>
+ <span><b>DNF 手游</b>用老玩家共同的回忆开场，逐步演示预下载领奖。<small>个人单条消耗 298 万元，占团队该项目消耗的 40.8%。</small></span>
+ </span></span></button>
+ <div class="bioText"><div class="serial">GUANGZHOU, CN　　/　　CREATIVE DIRECTOR</div><h2>方俊昱<span>.</span></h2><h3>创意总监　/　游戏买量视频创意负责人</h3>
+ <p>我从拍摄、出镜和剪辑做起，现在负责东信时代广州和珠海的 3 个创意中心。六年多来，我反复琢磨同一个问题，怎样让一个人因为广告停下来，再因为玩法留下来？</p>
+ <p>我和编导一起定方向、审脚本、看成片。首发项目从预约期储备素材，长线项目则根据投放反馈调整下一轮的镜头和节奏。</p>
+ <div class="stats"><div><b>75</b> 人<small>跨城创意团队</small></div><div><b>10.49</b> 亿元<small>带队累计投放消耗</small></div><div><b>484</b> 万元<small>团队单条最高消耗</small></div><div><b>298</b> 万元<small>个人单条最高消耗</small></div></div>
+ <div class="bioActions"><button data-contact>联系我 <i data-i="arrow-up-right"></i></button><a href="#films">看作品 <i data-i="arrow-right"></i></a></div></div></div>
+ <div class="credits">个人及团队作品选集　 /　 游戏及品牌资产归各权利方所有</div>
+</section>
+</main>
+<dialog id="movie" aria-label="作品放映"><div class="modbar"><span>KALAN　 /　 SCREENING ROOM</span><button data-close aria-label="关闭"><i data-i="x"></i></button></div><div class="theater"><video playsinline controls id="film" preload="none"></video><aside id="filmcopy"></aside></div></dialog>
+<dialog id="zoom" aria-label="人物设定"><div class="modbar"><span id="imgName"></span><button data-close aria-label="关闭"><i data-i="x"></i></button></div><div id="zoomFrame"><img id="large" alt=""></div><div class="zoomtools"><button data-img="-1" aria-label="上一张"><i data-i="arrow-left"></i></button><button data-scale="-1" aria-label="缩小"><i data-i="zoom-out"></i></button><button id="resetScale">100%</button><button data-scale="1" aria-label="放大"><i data-i="zoom-in"></i></button><button data-img="1" aria-label="下一张"><i data-i="arrow-right"></i></button></div></dialog>
+<dialog id="card"><div class="modbar"><b>KALAN FANG　 /　 联系我</b><button data-close aria-label="关闭"><i data-i="x"></i></button></div><h2>LET’S TALK<span>.</span></h2><div><a href="mailto:l_xiter@163.com">l_xiter@163.com</a><button id="copy" aria-label="复制邮箱"><i data-i="copy"></i></button></div><a href="tel:+8615920376571">+86 159 2037 6571</a></dialog>
+<div id="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<audio id="track" src="media/sound.m4a" loop preload="none"></audio></body></html>
