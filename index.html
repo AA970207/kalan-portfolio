@@ -6,14 +6,14 @@
 <title>方俊昱 KALAN — 游戏广告创意总监</title>
 <meta name="description" content="方俊昱 Kalan 的游戏广告作品集。44 部游戏广告与网服作品，创意手册、AI 剪辑流程与仿真人物库。">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
-<link rel="preload" href="media/hero34.webp" as="image">
+<link rel="preload" href="media/hero31.webp" as="image">
 <script defer src="gsap.min.js"></script><script defer src="icons.js"></script><script defer src="works.js"></script><script defer src="site.js"></script>
 </head>
 <body data-room="home">
 <header>
  <a class="logo" href="#home" aria-label="方俊昱，返回首页"><i></i><span>方俊昱</span></a>
- <nav id="nav"><a href="#home">放映厅</a><a href="#films">作品库</a><a href="#book">创意手册</a><a href="#lab">AI 剪辑台</a><a href="#about">关于我</a></nav>
- <div class="tools"><button id="sound" aria-label="背景音乐" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><button id="contact">联系我 <i data-i="arrow-up-right"></i></button><button id="menu" aria-label="导航菜单" aria-expanded="false"><i data-i="menu"></i></button></div>
+ <nav id="nav"><a href="#home">放映厅</a><a href="#films">作品库</a><a href="#book">创意手册</a><a href="#lab">AI 剪辑台</a><a href="#people">仿真人物库</a><a href="#about">关于我</a></nav>
+ <div class="tools"><button id="sound" aria-label="背景音乐" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><button id="contact">联系我 <i data-i="arrow-up-right"></i></button><a class="mobileCast" href="#people">人物库</a><button id="menu" aria-label="导航菜单" aria-expanded="false"><i data-i="menu"></i></button></div>
 </header>
 <main>
 <section id="home" class="scene" aria-label="放映厅">
@@ -44,7 +44,7 @@
  </div>
 </section>
 <section class="scene dark" id="lab" hidden aria-label="AI 剪辑台">
- <div class="labtitle"><h2>AI<span> / </span>STUDIO</h2><div><button data-lab="0">批量剪辑</button><button data-lab="1">仿真人物库</button></div></div>
+ <div class="labtitle"><h2>AI<span> / </span>EDIT</h2><strong>AI 批量剪辑工作流</strong></div>
  <div class="labScroll">
  <div id="editView">
   <div class="workbench">
@@ -57,11 +57,14 @@
   <div class="timeline"><div class="trackHead"><b>分镜时间线</b><small>点击画面检查样片　 /　 静音预览</small></div><div id="clips"></div><div class="wave"></div></div>
   <div class="output"><strong>制作提效 <b>+80%</b></strong><p>游戏广告视觉效果制作速度已提升 80%。14 个工具接入创意拆解、脚本、镜头检索、审核与复盘，4 名编导用 AI 初审，每日再复核 2 至 3 条重点脚本的成片。</p><div><strong>专项验收目标</strong><p>人均日产 8 → 100 条，初审后可投放率 80%，跨项目迁移工时降幅超过 50%。这三项仍待验证。</p></div></div>
  </div>
- <div id="castView" hidden>
- <div class="castTop"><div><h3>同一张脸，<br>换一个镜头。</h3><p>先固定发型、五官与服装，再让人物动起来。观察手势遮挡和表情变化后，人物是否仍然容易辨认。</p></div><button data-selfie><img src="media/selfie.webp" alt="肖像参考" loading="lazy"><span>01 / 形象参考</span></button><button data-play="44"><video id="gesture" muted playsinline loop preload="none" src="media/44.mp4" poster="media/44.webp"></video><span>02 / 动态测试 <i data-i="player-play-filled"></i></span></button><button id="castLarge" data-image="23"></button></div>
+ </div>
+</section>
+<section class="scene dark" id="people" hidden aria-label="仿真人物库">
+ <div class="labtitle"><h2>AI<span> / </span>CAST</h2><strong>仿真人物库</strong></div>
+ <div class="labScroll" id="castView">
+ <div class="castTop"><div><h3>仿真人物<br>一致性测试</h3><p>用静态肖像和手势短片核对五官、发型及服装。重点检查手部遮挡、转头与表情变化前后的面部特征。</p></div><button data-selfie><img src="media/selfie.webp" alt="肖像参考" loading="lazy"><span>01 / 形象参考</span></button><button data-play="44"><video id="gesture" muted playsinline loop preload="none" src="media/44.mp4" poster="media/44.webp"></video><span>02 / 动态测试 <i data-i="player-play-filled"></i></span></button><button id="castLarge" data-image="23"></button></div>
  <div class="trackHead"><b>角色三视图　/　82</b><small>选择角色查看完整设定</small></div>
  <div id="portraits"></div></div>
- </div>
 </section>
 <section class="scene" id="about" hidden aria-label="关于我">
  <div class="bio"><button class="polaroid" id="flip" aria-label="翻转照片查看代表项目表现" aria-pressed="false"><span class="photo">

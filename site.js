@@ -5,8 +5,8 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)'),live=()=>!motion.mat
 const press=(el,b)=>el.setAttribute('aria-pressed',b),active=(s,n)=>$$(s).forEach((b,i)=>press(b,n===i));
 const from=(s,params={})=>{if(live())gsap.fromTo(s,{opacity:0,y:16,...params},{y:0,opacity:1,duration:.5,ease:'power3.out',overwrite:true,clearProps:'transform,opacity'})};
 $$('[data-i]').forEach(e=>e.innerHTML=ico(e.dataset.i));
-const scenes=['home','films','book','lab','about'],track=$('#track'),movie=$('#movie'),film=$('#film'),zoom=$('#zoom'),monitor=$('#monitor'),gesture=$('#gesture');
-let room='home',soundOn=false,changing=false,labIndex=0;
+const scenes=['home','films','book','lab','people','about'],track=$('#track'),movie=$('#movie'),film=$('#film'),zoom=$('#zoom'),monitor=$('#monitor'),gesture=$('#gesture');
+let room='home',soundOn=false,changing=false;
 const busy=()=>document.hidden||!!$('dialog[open]');
 function sound(){
  if(!busy()&&soundOn&&!(!monitor.paused&&room==='lab')){
@@ -20,7 +20,7 @@ function menu(b){
  $('#menu').setAttribute('aria-expanded',b);html('#menu',ico(b?'x':'menu'));
 }
 $('#menu').onclick=()=>menu(!document.body.classList.contains('open'));
-const sequence=[34,18,38,6,29,39,19,13,11,40,36,31];
+const sequence=[31,38,40,6,29,39,19,13,34,11,36,18];
 const deck=$('#ribbon'),strip=$('#filmstrip'),ctx=strip.getContext('2d',{alpha:true}),mast=$('h1');
 const art=new Map();
 let W,H,fw,fh,dpr,portrait,pos=0,target=0,shown=-1,hand=null,vel=0,frame=0,dirty=true,prevT=0;
@@ -254,9 +254,8 @@ function show(el){
 }
 const links={
  4:['book',2,'一拖多 · 对照分镜'],7:['book',2,'一拖多 · 对照分镜'],29:['book',2,'一拖多 · 对照分镜'],
- 2:['book',0,'认知 · 片头的第一眼',0],20:['book',0,'兴趣 · 玩法的第一步',1],5:['book',0,'回流 · 老玩家的记忆',3],
- 28:['book',3,'怎么读优质标签'],19:['book',3,'热点的第一帧'],22:['book',3,'把感觉写成分镜'],
- 44:['lab',1,'人物三视图'],45:['lab',0,'剪辑台 · 生产流程']
+ 2:['book',0,'认知 · 片头留存',0],20:['book',0,'兴趣 · 玩法的第一步',1],5:['book',0,'回流 · 老玩家的记忆',3],
+ 44:['people',0,'人物三视图'],45:['lab',0,'剪辑台 · 生产流程']
 };
 let queue=[],current=0;
 function play(id,order,at=0){
@@ -265,7 +264,7 @@ function play(id,order,at=0){
  show(movie);
  movie.scrollTop=0;
  html('#filmcopy',`<small>${reel?'DIRECTOR’S CUT':cats[f.cat]}　 /　 ${time(Math.round(f.seconds))}</small><h2>${f.p}</h2><b>${f.t}</b><p>${f.d}</p>${links[id]?'<button class="related" data-link="'+id+'">'+links[id][2]+ico('arrow-up-right')+'</button>':''}<div class="filmNav" ${queue.length<2?'hidden':''}><button data-skip="-1" aria-label="上一部">${ico('arrow-left')}</button><span>${pad(queue.indexOf(id)+1)} / ${pad(queue.length)}</span><button data-skip="1" aria-label="下一部">${ico('arrow-right')}</button></div>`);
- film.poster='media/'+(reel?'hero34':pad(id))+'.webp';
+ film.poster='media/'+(reel?'hero31':pad(id))+'.webp';
  film.src='media/'+(reel?'reel':pad(id))+'.mp4';
  film.setAttribute('aria-label',f.p+' · '+f.t);
  if(at)film.currentTime=at;film.play().catch(()=>{});
@@ -283,63 +282,100 @@ $$('dialog').forEach(el=>{
 // The field guide, organised around decisions a director actually makes.
 const sections=['营销漏斗','素材方向','一拖多','审片笔记'];
 const funnel=[
- ['认知','路过的人','谁能让人停下来？',2,'把末日拍成一条自拍。','用 33 天的倒计时给观众一个期限。先让一个人直面镜头，再切到 AI 漫画里的逃亡。角色画风换了，求生的目标没换。','用同一段逃亡画面，比较自拍预警和漫画直入。','3 秒留存率、完播率'],
- ['兴趣','想了解玩法的人','接下来我能做什么？',20,'让角色带玩家逛江湖。','以 AI 角色的第一视角开口，说到战斗立刻切进录屏。每句只交代一个动作，镜头留到观众能看清结果。','保持战斗段不动，对照角色讲解与纯实录。','点击率、互动率、详情访问'],
- ['决策转化','下载前犹豫的人','这一局，我也能赢吗？',45,'让每个承诺都有证据。','《冰火防线》先提出地区排名挑战，再用英雄选择、敌人波次和天数变化解释排名的来历。把观众想追的目标带到下载页。','用同一版实机对照排名挑战和生存挑战，检查落地页能否兑现片头。','激活转化率、单次安装成本'],
- ['留存回流','熟悉游戏的老玩家','我还记得谁？',5,'网吧里的空位，留给老朋友。','用 AI 重现熟悉的电脑、插座和同伴，把镜头交回当年的操作界面。老玩家已认识游戏，回来的理由可以从一个人讲起。','对照好友重聚和进度继承，分别观察沉默玩家的反应。','回流率、七日留存率、付费率']
+ ['认知','首次触达','前三秒留存',2,'真人反向推荐，转 AI 漫画','女生低头玩手机，字幕提醒下班后别打开游戏。约第 5 秒画面切到走廊追逐，字幕改为末日倒计时。','保留同一段漫画，只替换片头。分别统计第 3 秒与转场后第 1 秒的留存，确认观众是被开场吸引，还是愿意继续看游戏内容。','3 秒留存率、转场前后留存差'],
+ ['兴趣','了解玩法','玩法信息的理解成本',20,'角色口播与第一视角实录','角色报出上局收益，接着提出这一局要扭转局面。约第 14 秒画面进入搜箱实录，随后切到遭遇战。','用相同口播做两版。A 版保留完整铺垫，B 版在报收益时插入搜箱画面。比较首个操作镜头的到达率和点击率。','首个操作镜头到达率、点击率'],
+ ['决策转化','下载与激活','点击后的激活意愿',45,'地区排名与守关实录','清场画面之后接地区排名，随后出现角色和按天数推进的守关画面。前段提供排名参照，后段展示实际守关操作。','固定人群和落地页，比较排名前置与守关挑战前置。若前者点击高、激活低，优先核对榜单诉求与实际玩法是否一致。','点击至激活转化率、单次激活成本'],
+ ['留存回流','老玩家召回','老玩家的回流理由',5,'网吧情境与端游复刻','网吧里的插座引发一段误会，镜头转到手机上的端游复刻画面。能从片中确认的是怀旧表达，回流效果还需要单独验证。','限定同一批沉默用户。对照组保留原片，测试组补充经产品确认的回归活动。比较回流率，再看回流玩家次日是否仍登录。','回流率、回流次日留存率']
 ];
+// Each brief belongs to one specific source direction. No automatic film matching.
 const guides=[
- ['策略经营','开局先选什么？',14,'把选择的代价拍出来。','SLG 可以从出生地、天气和城建路线开场。《无悔华夏》把官方介绍和玩家体验分开，前者讲朝代规则，后者演一次随机事件。','先给一块空地，再让两个玩家分别种田和扩张。第三镜用同一天的城池规模回答问题。','SLG、无悔华夏'],
- ['竞技对局','这一局怎么翻盘？',41,'先给局面，再给操作。','《三角洲行动》可拆成不同模式里的取舍。《英雄联盟手游》分英雄攻略、套路和逆风局。《宝可梦大集结》让经典角色带出组队分工。','同一个落后局面，先播结果吊起好奇，再回到决定胜负的那次配合，用解说追踪视线。','三角洲行动、英雄联盟手游、宝可梦大集结'],
- ['角色养成','为什么想选他？',6,'一个动作，让角色先开口。','乙女题材从通话邀请和聊天回复进入，古风从服装与身份进入。《延禧攻略》把服装展示变成赴宴选衣，把情节变成当场回应。','角色递来两套衣服。观众先选，下一镜才看到赴宴对象和选错的后果。','乙女、古风、延禧攻略之凤凰于飞'],
- ['卡牌与二次元','拿到角色之后呢？',26,'从被吸引到会搭配。','卡牌突出置换和资源成本，二次元用立绘或声音先识人。《胜利女神：妮姬》把角色互动延伸到编队，《重返未来》可用英文配音接角色故事。','一段原声、一张角色卡、一次换位。最后用同一关的两次结果交代配队价值。','卡牌、二次元、胜利女神：妮姬、重返未来'],
- ['动作与 IP','记忆怎样接上实机？',42,'把名场面剪成能操作的动作。','格斗方向可做原作与局内演出的并置。《航海王：壮志雄心》让角色故事接连招与组队。《彩虹岛》规划口播六成，混剪与实拍各两成。','用漫画里的眼神切到人物蓄势，在动作方向一致的瞬间接入对战，让玩家看清自己能做什么。','格斗、航海王：壮志雄心、彩虹岛'],
- ['轻度与模拟','点一下会发生什么？',21,'先让人猜，再当场验证。','轻度游戏可对照新手与高手，也可让观众选一个离奇结局。《落樱美食》规划六成解说、两成展示、两成实拍，围绕制作和装修发散。','开一家古代点心铺，先问哪种点心赚钱。揉面和蒸笼接到经营界面，最后揭晓收益。','轻度游戏、落樱美食'],
- ['内容与服务','用户此刻缺什么？',23,'先演麻烦，再录解决步骤。','哔哩哔哩可从番剧、知识或美食切入。猫耳用声音和剧情留白引人续听。天鹅到家用没时间做饭的日常，紧接预约录屏。','把同一种逻辑移到办公广告。先演临时接到汇报任务，再录下文案如何变成一页演示稿。','哔哩哔哩、猫耳、天鹅到家']
+ ['策略经营','开局决策与资源分配',[
+  ['SLG', '出生地选择与发展路径', '开局选址关联两套玩法。城建线看采集、基建和发展空间，战争线看天气、地形与扩张路线。', '用同一张地图圈出两个起点。分屏记录相同游戏时长内的资源产出、可建造区域和第一轮扩张，再回放差异出现的那次选择。', '首镜只换提问角度，分别强调资源和地形。后续录屏一致。', '拆看两版点击率和激活成本。点击高但激活成本也高时，先核查镜头展示的自由度是否在新手阶段可用。'],
+  ['无悔华夏', '朝代选择与随机事件', '投放账号分为官方与游戏体验官两类。多朝代经营、战争策略和随机事件为共同选题，解说视角各有侧重。', '截取一条真实随机事件，保留决策前的资源状态、选项说明和结果。用一次取舍说明经营压力，避免把多个朝代混成同一条时间线。', '同一账号内对照规则讲解和玩家自述，账号、人群、录屏不变。', '先看事件出现时的留存，再比较点击至激活转化率。不同账号的自然流量分开统计。']
+ ]],
+ ['竞技对局','模式识别与局势变化',[
+  ['三角洲行动', '按模式拆分投放诉求', '两种模式分开规划。物资带出强调搜集和结算，全面战场强调大地图与多人协作。', '物资线保留进入地图前的背包、局内发现和结算页。团队线围绕同一局的目标变化剪辑，并保留模式名称。', '同一模式内测试结果前置和过程叙述。不同模式分别建组。', '先看首屏停留与模式露出后的留存。结合激活成本判断受众是否匹配。'],
+  ['英雄联盟手游', '逆风局的转折点', '英雄出装、下路组合、刷野路线属于攻略选题。逆风翻盘属于对局实录，需要交代关键操作前后的局势。', '截取一次完整逆转，保留前后的比分或资源差。首遍按正常速度播，再用一次短回放标记关键决策。', '固定同一局实录，对比结果倒叙和顺叙。', '比较回放段留存和攻略收藏率。若回放造成集中退出，检查重复时长或标注是否遮挡关键信息。'],
+  ['宝可梦大集结', '经典角色与队伍分工', '公测前计划储备 100 套视频，每周 20 至 25 套。选题涵盖经典形象、五类对战定位、休闲模式和 5v5 竞技。', '从标志性动作切到同角色的游戏模型，接一段队友配合与得分。休闲模式和排位玩法分开剪。', '固定角色、配合和结果，只替换片头为角色亮相或得分瞬间。', '分别观察角色粉丝和竞技兴趣人群的点击至激活转化率，避免用合计数据掩盖差异。']
+ ]],
+ ['角色与剧情','互动、外观与剧情分支',[
+  ['乙女', '视频来电与聊天回复', '互动方向包括角色视频通话邀请和聊天回复。配音方向选用角色经典台词。两者可以分别测试玩家对互动和声线的兴趣。', '来电稿保留接听提示和角色第一句原声。聊天稿保留前一句消息、可选回复和对应反应。没有分支录屏时，只用完整对白。', '来电稿固定角色、对白与画幅，A 版从邀请界面开始，B 版直接播放第一句原声。', '对照前 3 秒留存率和首句听完率。若邀请界面流失集中，缩短接听等待，再比较两版激活成本。'],
+  ['古风', '外观展示与获取路径', '外观展示细分为服装、捏脸、坐骑与宠物。时装可以做穿搭对比，捏脸则需要看清局部调整的过程。', '用完整造型开场，回到局部调整或换装操作，再拉回全身展示。若涉及活动获取，保留真实入口与获取条件。', '对比成品先出和制作过程先出，固定造型与结尾。', '分别看首次全身展示的到达率和点击率。外观展示能吸引点击时，再检查获取门槛是否影响激活。'],
+  ['延禧攻略之凤凰于飞', '宫宴选衣与剧情抉择', '20 套素材规划中，服装展示占 3 套，互动剧情占 2 套。前者有中秋宫宴选衣，后者有妃子落水后救与不救的抉择。', '宫宴稿固定人物和构图，分别试穿两套礼服。剧情稿先交代两人关系，再剪落水瞬间和主角的反应。没有实机分支时，用旁白提问。', '同样两套礼服，A 版按音乐节拍轮播，B 版在开场加入宫宴选衣的情境。两版时长、音乐和结尾相同。', '看第二套服装出现时的留存，再比较点击率和激活成本。剧情稿单独建组，避免把题材差异算成选衣效果。']
+ ]],
+ ['卡牌与二次元','阵容、角色与声音',[
+  ['卡牌', '阵容调整与通关验证', '轻养成强调挂机领资源、一键置换和培养成本。策略攻略侧重技能组合及过关过程，两类选题分开验证。', '攻略稿先播卡关画面，定格阵容，只替换一个位置，再重打同一关。保留等级与战力，避免把数值增长说成阵容收益。', '同样的关卡过程，只替换开场为失败片段或通关结果。', '对照点击率和激活成本。关卡有随机性时补录多次，单次结果只作演示。'],
+  ['二次元', '角色亮相与技能演出', '展示类拆成立绘、Live2D、服装与配音。剧情向剪辑可选用原生对白，混剪则可以比较单角色与多角色的声线。', '从一段角色原声开始，台词停顿时切立绘表情，再接相同角色的局内演出。保留角色名字，减少首帧叠字。', '同一段演出分别配角色原声和节奏音乐，避免同时改动剪辑节奏。', '按有声和静音场景分别判断，重点看角色露出段留存与点击率。'],
+  ['胜利女神：妮姬', '单角色介绍与编队价值', '角色线包含立绘、原声和互动。战斗线关注大招演出、阵容搭配和配队原则。编队攻略需要展示实际效果。', '编队稿保留角色技能说明、队伍位置和同一关的演示。用字幕标出技能生效的瞬间，让玩家看到作用对象。', '同一角色和编队，比较角色互动开头和技能效果开头。', '对照编队演示段的留存和激活成本。若开头点击高、编队段退出多，拆开两种诉求继续测。'],
+  ['重返未来', '英文原声与人物故事', '展示稿有英文配音选段，角色介绍涵盖人物故事与技能。原规划还要求在口播实录中突出重点字幕。', '选一段上下文完整的英文对白，用角色近景配中文字幕。台词涉及的事件在下一镜出现，最后标明人物身份。', '固定对白和画面，只测试全句字幕与关键词强调。', '看台词结束时的留存和完播率。单独检查静音下字幕能否说明人物关系。']
+ ]],
+ ['动作与 IP','还原度与职业玩法',[
+  ['格斗', '招式还原与动作连贯性', 'IP 向比较原作与游戏的角色、剧情和配音。玩法向展示局内动作与关卡推进，剪辑需要保留连贯的操作反馈。', '把经典动作与实机动作对齐到同一个姿势，再按正常速度完整播放一段局内动作。保留操作与结果之间的时间关系。', '对比原作对照和实机直入，保持后段一致。', '比较切入实机前后的留存。原作段表现好、转场流失高时，先检查人物与动作是否连贯。'],
+  ['航海王：壮志雄心', '单角色主推与群像展示', '角色素材分单角色主推与群像展示。前者可以对照经典剧情和游戏模型，后者可以结合伙伴收集及组队搭配。', '单人稿选一个经典动作，接同一角色的模型与局内演出。群像稿统一景别、时长和版式，逐个展示伙伴。', '单人稿只变第一镜，分别测试原作记忆和游戏模型。', '比较模型露出后的留存与激活成本。角色热度差异大时，在同一角色内部做比较。'],
+  ['彩虹岛', '按职业拆解口播选题', '口播占 60%，混剪、实拍各占 20%。职业打法、装备取舍、技能加点与副本教学均为口播备选题。', '按 10 条排期，做 6 条口播、2 条职业混剪、2 条实拍。6 条口播分给职业选择、副本打法、技能加点，每类各测两个片头。', '同一职业、同一副本，先换攻略问题，后段操作保持一致。', '按方向统计有效样本比例与激活成本。初始排期比例只用于分工，下一批按投放反馈调整。']
+ ]],
+ ['轻度与模拟','经营反馈与关卡挑战',[
+  ['落樱美食', '制作过程与经营结果', '解说占 60%，展示、实拍各占 20%。玩法攻略涵盖美食合成和房间装修，两个主题可分别组织录屏。', '美食线保留原料、合成、成品。装修线用固定机位记录空房、布置和完工。每条口播只跟随一种操作。', '同一份录屏，比较成品预览和从零制作两种顺序。', '对比成品露出前后的留存与点击率。若制作过程退出集中，先压缩重复操作。'],
+  ['轻度游戏', '关卡难点与选择反馈', '原案将新手与高手、不同段位的玩家列入对比方向。关卡挑战还可以从真人反应或一句话悬念开始。', '同屏给出两个选项，停一拍，再展示操作和反馈。第二次尝试只改关键一步，复用其余镜头。', '只调整公布答案前的停留时间，结果与文案固定。', '看答案揭晓前的留存和揭晓后的点击。留存增加但点击下降时，检查是否提前讲完了所有挑战。']
+ ]],
+ ['网服产品','内容消费与服务转化',[
+  ['哔哩哔哩', '按观看动机分配内容', '番剧与国创重点做角色、剧情和推荐。知识类侧重课程与科普，美食类侧重制作教程。各方向对应不同的观看需求。', '教程稿从成果开始，保留搜索词、筛选和观看步骤。番剧稿从名场面接到对应剧集，落地页直接承接同一内容。', '教程稿内只换问题开场或成品开场。', '比较详情访问率与首次播放率。点击高、播放低时优先检查落地页是否指向片中内容。'],
+  ['猫耳', '广播剧续听与助眠试听', '广播剧可使用名场面、知名配音演员或情节悬念。助眠内容以白噪音和耳语试听为主，尾部再引导继续收听。', '广播剧保留一轮对白，在答案出现前给出剧名和续听入口。助眠稿留出连续试听时间，避免频繁打断。', '同一段对白，只改暂停位置。保持音量、字幕与剧集入口一致。', '观察试听完成率和续听率。静音曝光占比高时，检查字幕能否独立交代剧情。'],
+  ['天鹅到家', '从生活需求到预约操作', '生活场景包括下班没空做饭和家中老人需要照顾。表现形式可选情景短剧、用户口述，或配合预约录屏讲解。', '从下班没空做饭切入，录下选择服务、确认时间和提交预约前的页面。费用与服务范围按实际页面核对。', '同一服务和同一录屏，比较情景短剧与用户口述两种片头。', '比较预约页到达率和提交率。到达高、提交低时检查服务条件、可选时段及表单步骤。']
+ ]]
 ];
+let subplan=0;
+
 const story=[
  [7,'无尽冬日','暖屋与寒夜，上下分屏。','骑车砍树，寻找燃料。','熔炉升温，营地运转。',[0,10.6,18.6]],
  [4,'仙界大掌门','炼气弟子被封在柴房。','推门理论，坚持修炼。','从破屋切到自立宗门。',[0,19,23]],
  [29,'和平精英','段位太低，密钥被嫌弃。','不再等队友，单独行动。','开船出海，自己找密钥。',[0,23,27.5]]
 ];
 const tests=[
- ['片头','把冻僵的手放到第一帧，第 3 秒揭开上下层温差。保留后段与配音，比较 3 秒留存率。'],
+ ['片头','A 版从上下分屏开始，B 版先放下层受冻的近景，第 3 秒再揭示上下层反差。后段不变，比较 3 秒留存率。'],
  ['口播','首句换成“最后一捆柴，你会先给谁？”固定画面与音色，用点击率判断代入感。'],
  ['音乐','开头只留低频脉冲，点燃火炉时再进鼓点。镜头不挪，比较转折前后的留存。'],
  ['实机','把营地全景换成同样时长的升温操作。看懂玩法的人有没有更多，观察点击后激活率。']
 ];
 const notes=[
- ['双优标签',28,'优质就是高点击吗？','在《和平精英》的 2,618 条样本里，1,268 条获优质标签。无标签组的点击率中位数是 2.26%，优质加首发组为 1.82%。这组差异不能说明标签导致点击下降。','内容质量和投放反应分开读。先检查画面和信息完整度，再在同题材、相似人群中比较点击和激活。','拼豆片仅作同项目示例，统计对应整组样本。'],
- ['热点迁移',19,'一个梗能留住谁？','把模板减到一个动作和一句话。认识这个梗的人，第一帧就能认出来。不认识的人，前三秒也需要看懂角色在做什么。','手指点过玩偶的五官，下一镜接到游戏里的同一张脸。对照大盘时保留这个动作关系，另找产品自己的角色与落点。','做一次静音试映，请没看过脚本的人复述片头。'],
- ['提示词',22,'怎么把感觉写成镜头？','正向从人物、动作与场景出发，再补机位、光线和节拍。逆向从参考片找切点，只保留两镜之间的关系，换成自己项目的内容。','提示词示例　夏日傍晚，小城街口。手持中近景跟随女生向前走，第二拍她回头，第三拍切到亮起的路灯。保留环境声，让下一句歌接住她的视线。','先看动作，再对音乐。两条线在同一拍上相遇。'],
- ['首发校准',35,'首发前该备哪些片？','先分开看大盘跑量结构与自有样片。大盘里出现轻信息的角色快切，就在预约期留出一组固定版式，每次只换人物、名字和底色。上线前再测试玩法承接。','片头和实机要共享同一个目标。试着删掉过渡口播，如果看不出角色为什么进入下一镜，就改动作或换承接画面。','主观风格调整先改 1 至 3 条，确认样片后再同步全组。']
+ ['首发筹备','大盘与自有素材分开复盘','首发素材储备','先按投放阶段、媒体、版位和受众拆样本。大盘能持续起量的结构，用于发现方向缺口。自有素材按过审、上线、消耗三个环节分别统计。','预约期','若大盘有一类固定版式的角色展示持续起量，先备一组低成本样片。锁定构图、字幕位置和节拍，每个镜头只保留角色名与辨识动作。','公测期','沿用过审的版式，分出角色展示、角色接玩法两组。上线后分别看首轮起量和激活成本。没有投放数据的稿件单列为未验证。','交付物　方向缺口表、样片清单、送审与上线记录'],
+ ['片头承接','定位转场流失','从剧情切到游戏的那一秒','按时间码标记开场冲突、产品首次露出、第一步操作和结果反馈。对照留存曲线，找到下降最明显的镜头。','检查目标','如果人物在片头急着找某样东西，下一镜应能看到游戏里同一目标，或完成这个目标所需的操作。删掉过渡口播，交给没看过脚本的人复述。','验证改法','固定首镜、实机主体与结尾。只替换连接镜头，比较转场前后各一秒的留存变化，并复查点击后的激活成本。','记录项　转场时间码、画面动作、目标物、留存差'],
+ ['标签分析','优质标签与点击表现','内容评级与投放表现','《和平精英》样本共 2,618 条，1,268 条有优质标签。无标签组的点击率中位数为 2.26%，优质加首发组为 1.82%。','数据边界','两组相差 0.44 个百分点。素材题材、人群、版位和曝光量可能不同，不能用这个差值推断标签会降低点击率。','复核顺序','先按媒体、题材和投放阶段分组，剔除未达到项目最低曝光要求的样本。组内再看点击率、激活成本和消耗贡献，避免少量高点击素材影响选片。','口径　以上为整组素材统计，不归因到单条成片'],
+ ['修改管理','送审分歧与返工','先统一审片标准','将反馈分为规格错误、信息错误和主观风格三类。前两类按清单逐项校正，风格问题先确定改哪一段、改到什么程度。','小批量送审','先选 1 至 3 条代表稿。把“节奏不够快”落到时间码，注明删除哪段停顿、核心操作提前多少、哪些信息必须保留。','批量修改','样片确认后再同步到同类版本。登记原稿、修改项、参考样片和确认结果。若连续退回，先核对标准是否改变，再决定继续修改或停做。','交付物　修改清单、确认样片和可复用的审核规则']
 ];
 let page=0,part=0,variant=0;
-const titles=['玩家走到哪一步？','找一个能拍的切口。','一拖多。','再看一遍。'];
-const guidesub=['一条片只接一个任务。先判断玩家和游戏之间的距离，再决定第一帧放什么。','从 21 份素材规划里整理出 7 组问题。选一个品类，看卖点怎样变成可执行的镜头。','《疯狂水世界》从船员患病讲到木筏扩建。换项目时，保留困境、决定和变化，重新设计每个镜头。','把大盘信号翻译成下一条片要验证的事。先找差异，再选一个能被改动的变量。'];
+const titles=['营销漏斗','素材方向规划','一拖多策略','素材复盘与审片'];
+const guidesub=['按用户阶段确定素材任务。样片用于拆解镜头，测试方案和观察指标单独列出。','21 份规划归为 7 类。各条目先列原案方向，再给出分镜提案、对照测试和复盘指标。','《疯狂水世界》用船员患病引出物资短缺，再用木筏扩建回应生存需求。迁移时保留情节顺序，按各自的玩法重写冲突和结果。','从首发筹备到成片修改，按投放数据与审核反馈确定下一轮制作任务。'];
+function planSheet(){
+ const items=guides[part][2], [kind,title,a,b,c,d]=items[subplan];
+ return '<div class="planTabs">'+tabButtons(items.map(v=>v[0]),'plan',subplan)+'</div><h3>'+title+'</h3>'+fields([['原案方向',a],['分镜提案',b],['对照测试',c],['复盘指标',d]]);
+}
+function fields(rows){
+ return '<div class="brief">'+rows.map(([k,v])=>'<div><b>'+k+'</b><p>'+v+'</p></div>').join('')+'</div>';
+}
 const tabButtons=(a,attr,cur)=>a.map((t,i)=>`<button data-${attr}="${i}" aria-pressed="${i===cur}">${t}</button>`).join('');
 const paperFilm=(id)=>`<button class="sample" data-play="${id}">${workImg(id)}<span>${films[id].p}　/　${films[id].t}　↗</span></button>`;
 function bookContent(){
+ subplan=0;
  stopTrio();
  html('#bookTabs',tabButtons(sections,'page',page));
- const items=[funnel,guides,story,notes][page];
+
  const left=`<div class="spreadHead">KALAN　 /　 创意手册 <span>0${page+1}</span></div><h2>${titles[page]}</h2><p>${guidesub[page]}</p>`;
  let inside='',right='';
  if(page===0){
   const [,,q,id,title,body,test,metric]=funnel[part];
   inside=`<div class="layers">${funnel.map(([t,a],i)=>`<button style="--n:${i}" data-part="${i}" aria-pressed="${i===part}"><b>${t}</b>${a}</button>`).join('')}</div>`;
-  right=`<h3>${q}</h3>${paperFilm(id)}<h4>${title}</h4><p>${body}</p><p class="inknote">${test}</p><div class="annotation">观察　 /　 ${metric}</div>`;
+  right=`<h3>${q}</h3>${paperFilm(id)}<h4>${title}</h4><p>${body}</p><p class="inknote"><b>对照测试</b>　${test}</p><div class="annotation">观察　 /　 ${metric}</div>`;
  }else if(page===1){
-  const [,q,id,title,body,script,sources]=guides[part];
   inside='<div class="guideList">'+guides.map(([t,qq],i)=>`<button data-part="${i}" aria-pressed="${i===part}"><small>${pad(i+1)}</small><b>${t}</b><span>${qq}</span>${ico('arrow-up-right')}</button>`).join('')+'</div>';
-  right=`<h3>${title}</h3><p>${body}</p><p class="inknote"><b>试拍</b>　${script}</p>${paperFilm(id)}<div class="annotation">方向来源　/　${sources}</div>`;
+  right=planSheet();
  }else if(page===2){
-  inside=`<div class="rules"><b>01　选母片</b><p>点击和转化都高于项目均值，先扩两版。只有一项好，围绕弱项设计下一轮。</p><b>02　每轮只改一项</b><div class="switcher">${tabButtons(tests.map(v=>v[0]),'variant',variant)}</div><p id="hypo">《无尽冬日》试验方案　${tests[variant][1]}</p><b>03　复查与停投</b><p>登记版本和假设，首轮 48 小时复查成本。衰退后换一次开头或口播，仍无改善就归档。</p></div>`;
-  right=`<h3>把一个困境，拍成三条片。</h3><div class="switcher beats">${tabButtons(['遇险','做选择','看到变化'],'part',part)}<button id="syncAll">三片同放</button></div><div class="proofs">${story.map(([id,name,...a])=>`<button data-play="${id}" data-at="${a[3][part]}">${workImg(id,'k'+id+'-'+part)}<span><small>${time(Math.floor(a[3][part]))}　↗</small><b>${name}</b>${a[part]}</span></button>`).join('')}</div>`;
+  inside=`<div class="rules"><b>01　选母片</b><p>点击和转化都高于项目均值，先扩两版。只有一项好，围绕弱项设计下一轮。</p><b>02　每轮只改一项</b><div class="switcher">${tabButtons(tests.map(v=>v[0]),'variant',variant)}</div><p id="hypo">《无尽冬日》测试方案　${tests[variant][1]}</p><b>03　复查与停投</b><p>登记版本和假设，首轮 48 小时复查成本。衰退后换一次开头或口播，仍无改善就归档。</p></div>`;
+  right=`<h3>叙事结构对照</h3><div class="switcher beats">${tabButtons(['冲突','行动','结果'],'part',part)}<button id="syncAll">三片同放</button></div><div class="proofs">${story.map(([id,name,...a])=>`<button data-play="${id}" data-at="${a[3][part]}">${workImg(id,'k'+id+'-'+part)}<span><small>${time(Math.floor(a[3][part]))}　↗</small><b>${name}</b>${a[part]}</span></button>`).join('')}</div>`;
  }else{
-  const [,id,q,body,check,foot]=notes[part];
-  inside='<div class="guideList notes">'+notes.map(([t,,title],i)=>`<button data-part="${i}" aria-pressed="${i===part}"><b>${t}</b><span>${title}</span>${ico('arrow-up-right')}</button>`).join('')+'</div>';
-  right=`<h3>${q}</h3>${paperFilm(id)}<p>${body}</p><p class="inknote">${check}</p><div class="annotation">${foot}</div>`;
+  const [,,title,a,k,b,l,c,foot]=notes[part];
+  inside='<div class="guideList notes">'+notes.map(([t,subtitle],i)=>'<button data-part="'+i+'" aria-pressed="'+(i===part)+'"><b>'+t+'</b><span>'+subtitle+'</span>'+ico('arrow-up-right')+'</button>').join('')+'</div>';
+  right='<h3>'+title+'</h3><p>'+a+'</p>'+fields([[k,b],[l,c]])+'<div class="annotation">'+foot+'</div>';
  }
  html('#left',left+inside);
  html('#right',`<div class="spreadHead">DIRECTOR’S NOTES <span>${sections[page]}　 /　 ${pad(part+1)}</span></div>`+right);
@@ -412,17 +448,17 @@ function bookSelect(i){
  const yy=$('#left').scrollTop;
  part=i;bookContent();$('#left').scrollTop=yy;$('#right').scrollTop=0;
  from(page===2?'.proofs':'#right>*:not(.spreadHead)');
- if(innerWidth<=815&&$('#right').getBoundingClientRect().top>innerHeight*.64)$('#right').scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});
+ if(innerWidth<=815&&$('#right').getBoundingClientRect().top>innerHeight*.43)$('#right').scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});
 }
 
 
 // Five distinct tool decisions. The preview track can also be scrubbed independently.
 const operations=[
- ['需求与脚本','豆包','拆解口播，写成分镜。','产品卖点、投放人群、交付画幅和时长。','把任务写成“第一秒用冰系清场留人，接地区排名，再展示英雄和关卡”。文案按句拆开，每句标注要找的画面。','逐句脚本 → WorkBuddy','清场',0],
- ['任务编排','WorkBuddy','把脚本与物料配对。','脚本文档、原始录屏、音乐、音效和项目尾板。','在同一工作区整理素材清单，标记可替换项和固定项。口播片按句匹配实机，混剪跟音乐重拍，关键帧动画固定运动轨迹再换主体。','镜头清单与版本规则 → 配音和剪辑','排名',3.5],
- ['配音','VoiceStudio','先听一句，再决定镜头多长。','分句文案和可用音色。','调用音色生成旁白，先试听排名数字、地名和角色读音。按每句实际时长安排画面，避免字幕说完，角色还没出场。','分句音频与时长 → OpenFilm','英雄',9.4],
- ['自动组接','OpenFilm','先跑通一条样片。','音频、镜头清单、竖版模板和固定品牌元素。','由 WorkBuddy 调用剪辑工具。按人声落字幕，把天数与对应波次对上，叠加音效和音乐。锁定尾板，生成第一版后检查裁切、缩放和错配。','竖版样片 → 人工确认与批量输出','关卡',15],
- ['质检复用','人工复核 × WorkBuddy','修正规则，再扩到一批。','确认过的样片、可替换片段与版本清单。','先估算 50 到 100 条的模型积分与工时，再批量处理。按品牌标识、警示语、尾板、规格和重复度验收。若同类问题重复出现，回到模板统一修正。','交付清单、提示词、片头、音色和音乐库','尾板',26.6]
+ ['需求与脚本','Gemini / GPT','口播文案与分镜表','产品卖点、投放人群、交付画幅和时长。','先列出可用的清场、排名、角色、关卡和尾板镜头。让模型按镜号输出口播、画面关键词、预估秒数和字幕。排名与地名从核对过的物料里取，文案不补写数值。','逐句脚本 → WorkBuddy','清场',0],
+ ['任务编排','WorkBuddy','任务编排与素材匹配','脚本文档、原始录屏、音乐、音效和项目尾板。','把镜号关联到本地素材、音乐和音效路径，锁定尾板与画幅。口播按句匹配录屏，混剪按节拍选镜，关键帧动画固定运动轨迹。分别调用 VoiceStudio 配音和 OpenFilm 剪辑。','镜头清单与版本规则 → 配音和剪辑','排名',3.5],
+ ['配音','VoiceStudio','分句配音与时长校准','分句文案和可用音色。','调用音色生成旁白，先试听排名数字、地名和角色读音。按每句实际时长安排画面，避免字幕说完，角色还没出场。','分句音频与时长 → OpenFilm','英雄',9.4],
+ ['自动组接','OpenFilm','自动组接与样片检查','音频、镜头清单、竖版模板和固定品牌元素。','由 WorkBuddy 调用剪辑工具。按人声落字幕，把天数与对应波次对上，叠加音效和音乐。锁定尾板，生成第一版后检查裁切、缩放和错配。','竖版样片 → 人工确认与批量输出','关卡',15],
+ ['质检复用','人工复核 × WorkBuddy','批量生产与验收','确认过的样片、可替换片段与版本清单。','先估算 50 到 100 条的模型积分与工时，再批量处理。按品牌标识、警示语、尾板、规格和重复度验收。若同类问题重复出现，回到模板统一修正。','交付清单、提示词、片头、音色和音乐库','尾板',26.6]
 ];
 let tool=-1;
 html('#toolTabs',operations.map(([name],i)=>`<button data-tool="${i}"><small>0${i+1}</small>${name}</button>`).join(''));
@@ -451,19 +487,17 @@ function toggle(){html('#run',ico(monitor.paused?'player-play-filled':'player-pa
 monitor.onplay=monitor.onpause=toggle;
 $('#run').onclick=monitor.onclick=()=>monitor.paused?monitor.play().catch(()=>{}):monitor.pause();
 scrub.oninput=()=>seek(+scrub.value);
-function castMotion(){if(room==='lab'&&labIndex===1&&!busy()&&live())gesture.play().catch(()=>{});else gesture.pause()}
-function laboratory(n){
- labIndex=n;monitor.pause();
- active('[data-lab]',n);$('#editView').hidden=!!n;$('#castView').hidden=!n;
- if(n&&!$('#portraits').children.length){
+function castMotion(){if(room==='people'&&!busy()&&live())gesture.play().catch(()=>{});else gesture.pause()}
+function laboratory(){
+ monitor.pause();$('#lab .labScroll').scrollTop=0;sync();toggle();from('#editView');
+}
+function casting(){
+ if(!$('#portraits').children.length){
   html('#portraits',characters.map((name,i)=>`<button data-image="${i}"><img loading="lazy" src="media/small${i}.webp" alt=""><span>${pad(i+1)}　${name}</span></button>`).join(''));
   html('#castLarge','<img src="media/view23.webp" alt="古装人物三视图">'+ico('zoom-in'));
  }
- $('.labScroll').scrollTop=0;castMotion();sync();toggle();
- from(n?'#castView':'#editView');
+ $('#castView').scrollTop=0;castMotion();from('#castView');
 }
-
-
 const large=$('#large'),zframe=$('#zoomFrame');
 let kind='face',index=0,scale=1,dx=0,dy=0;
 const labels=()=>kind==='face'?characters:['仿真人物 · 形象参考'];
@@ -535,11 +569,16 @@ document.addEventListener('click',e=>{
  if(d.cat){category=+d.cat;if(mode==='pan'&&category)mode='grid';archive()}
  if(d.page)leafTo(+d.page);
  if(d.part)bookSelect(+d.part);
+ if(d.plan){
+  subplan=+d.plan;
+  $('#right').innerHTML=$('#right .spreadHead').outerHTML+planSheet();
+  $('#right').scrollTop=0;from('#right .brief',{y:6});
+ }
  if(d.variant){
   variant=+d.variant;active('[data-variant]',variant);
-  $('#hypo').textContent='《无尽冬日》试验方案　'+tests[variant][1];from('#hypo');
+  $('#hypo').textContent='《无尽冬日》测试方案　'+tests[variant][1];from('#hypo');
  }
- if(d.lab)laboratory(+d.lab);
+
  if(d.tool){seek(operations[+d.tool][7]);if(innerWidth<=815&&b.closest('#clips'))$('.labScroll').scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})}
  if(d.selfie!=null)picture(0,'selfie');
  if(d.image)picture(+d.image,'face');
@@ -547,7 +586,7 @@ document.addEventListener('click',e=>{
  if(d.scale)zoomTo(scale*Math.pow(1.5,+d.scale));
  if(d.link){
   const [r,n,,p]=links[d.link];movie.close();
-  if(r==='book'){page=n;part=p??({19:1,22:2}[d.link]||0)}else labIndex=n;
+  if(r==='book'){page=n;part=p??0}
   go(r,true);
  }
 });
@@ -561,7 +600,8 @@ function openScene(r){
  if(r==='home')ribbonIntro();
  if(r==='films')archive();
  if(r==='book'){leafTo(page,part,false);from('.binding',{y:36})}
- if(r==='lab')laboratory(labIndex);
+ if(r==='lab')laboratory();
+ if(r==='people')casting();
  if(r==='about')from('.bio',{y:38});
 }
 let curtainFx;
@@ -588,7 +628,7 @@ document.addEventListener('keydown',e=>{
   else if(room==='home')swap(dir);
   else if(room==='book')leafTo(page+dir);
   else if(room==='films'&&mode==='pan'){speed=-dir*40;inertia()}
-  else if(room==='lab'&&!labIndex)seek(operations[mod(tool+dir,5)][7]);
+  else if(room==='lab')seek(operations[mod(tool+dir,5)][7]);
   else return;
   e.preventDefault();
  }
